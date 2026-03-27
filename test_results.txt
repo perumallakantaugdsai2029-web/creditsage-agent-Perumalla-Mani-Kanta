@@ -1,0 +1,68 @@
+================================================================================
+CREDITSAGE AGENT - SELF-TEST
+================================================================================
+
+--- ACCEPTANCE: Eligibility for 22/25 applicants ---
+  ID  1 | Arjun Sharma         | Age:24 | CS:580 | Inc:  35000 | Personal | NOT ELIGIBLE
+         FAILED: Credit score 580 is below the Personal loan minimum of 650
+  ID  2 | Priya Mehta          | Age:28 | CS:610 | Inc:  55000 | Home     | NOT ELIGIBLE
+         FAILED: Credit score 610 is below the Home loan minimum of 700
+  ID  3 | Rahul Gupta          | Age:23 | CS:635 | Inc:  80000 | Vehicle  | NOT ELIGIBLE
+         FAILED: Credit score 635 is below the Vehicle loan minimum of 650
+  ID  4 | Sneha Patel          | Age:47 | CS:652 | Inc:  48000 | Business | NOT ELIGIBLE
+         FAILED: Credit score 652 is below the Business loan minimum of 700
+         FAILED: Monthly income ₹48,000 is below minimum ₹50,000 for Business loans
+  ID  5 | Vikram Nair          | Age:47 | CS:671 | Inc: 120000 | Personal | ELIGIBLE
+  ID  6 | Ananya Reddy         | Age:37 | CS:690 | Inc:  95000 | Home     | NOT ELIGIBLE
+         FAILED: Credit score 690 is below the Home loan minimum of 700
+  ID  7 | Ravi Kumar           | Age:40 | CS:705 | Inc:  42000 | Vehicle  | ELIGIBLE
+  ID  8 | Deepika Singh        | Age:37 | CS:718 | Inc:  68000 | Business | ELIGIBLE
+  ID  9 | Mohit Joshi          | Age:43 | CS:730 | Inc: 150000 | Personal | ELIGIBLE
+  ID 10 | Kavya Iyer           | Age:57 | CS:742 | Inc:  75000 | Home     | ELIGIBLE
+  ID 11 | Suresh Mishra        | Age:30 | CS:758 | Inc:  32000 | Vehicle  | ELIGIBLE
+  ID 12 | Pooja Agarwal        | Age:58 | CS:770 | Inc: 200000 | Business | ELIGIBLE
+  ID 13 | Nikhil Verma         | Age:23 | CS:785 | Inc:  88000 | Personal | ELIGIBLE
+  ID 14 | Aisha Khan           | Age:57 | CS:800 | Inc:  45000 | Home     | ELIGIBLE
+  ID 15 | Rajesh Pillai        | Age:26 | CS:820 | Inc: 110000 | Vehicle  | ELIGIBLE
+  ID 16 | Tanya Malhotra       | Age:58 | CS:645 | Inc:  62000 | Business | NOT ELIGIBLE
+         FAILED: Credit score 645 is below the Business loan minimum of 700
+  ID 17 | Ashish Bose          | Age:51 | CS:699 | Inc:  38000 | Personal | ELIGIBLE
+  ID 18 | Meena Krishnan       | Age:58 | CS:710 | Inc: 175000 | Home     | ELIGIBLE
+  ID 19 | Harsh Tiwari         | Age:27 | CS:760 | Inc:  54000 | Vehicle  | ELIGIBLE
+  ID 20 | Ritika Saxena        | Age:49 | CS:695 | Inc:  92000 | Business | NOT ELIGIBLE
+         FAILED: Credit score 695 is below the Business loan minimum of 700
+  ID 21 | Sameer Rao           | Age:29 | CS:680 | Inc:  28000 | Personal | ELIGIBLE
+  ID 22 | Diya Choudhary       | Age:31 | CS:740 | Inc: 130000 | Home     | ELIGIBLE
+  ID 23 | Kiran Dubey          | Age:26 | CS:775 | Inc:  72000 | Vehicle  | ELIGIBLE
+  ID 24 | Manish Bansal        | Age:48 | CS:625 | Inc:  49000 | Business | NOT ELIGIBLE
+         FAILED: Credit score 625 is below the Business loan minimum of 700
+         FAILED: Monthly income ₹49,000 is below minimum ₹50,000 for Business loans
+  ID 25 | Sonal Jain           | Age:58 | CS:810 | Inc: 165000 | Personal | ELIGIBLE
+
+  Result: 17 eligible, 8 not eligible
+
+--- ACCEPTANCE: EMI accuracy ---
+  P=500000 R=10.5% N=12mo => EMI=44074.3 | Total Interest=28891.62
+  P=3500000 R=8.5% N=240mo => EMI=30373.81 | Total Interest=3789715.16
+  P=200000 R=11.0% N=24mo => EMI=9321.57 | Total Interest=23717.62
+
+--- ACCEPTANCE: All 5 tools callable ---
+  [OK] check_eligibility
+  [OK] get_loan_products
+  [OK] calculate_emi
+  [OK] assess_risk_profile
+  [OK] get_applicant_summary
+
+  Result: 5/5 tools working
+
+================================================================================
+SUMMARY
+================================================================================
+  Tools callable: 5/5
+  Eligible: 17/25
+  EMI scenarios: 3/3
+  Router: LLM-based intent classification
+  Memory: Shared message history
+  UI: Streamlit chat + sidebar
+  Entry: python run.py
+================================================================================

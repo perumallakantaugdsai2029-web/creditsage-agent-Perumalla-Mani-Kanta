@@ -1,0 +1,79 @@
+=== ELIGIBILITY (Applicant 1, credit_score=580) ===
+{
+  "applicant_id": 1,
+  "name": "Arjun Sharma",
+  "loan_purpose": "Personal",
+  "eligible": false,
+  "reason": "Applicant does NOT meet eligibility criteria.",
+  "failed_criteria": [
+    "Credit score 580 is below the Personal loan minimum of 650"
+  ],
+  "evaluation_details": {
+    "age": 24,
+    "credit_score": 580,
+    "monthly_income": 35000,
+    "existing_emi": 0,
+    "dti_ratio": 0.0,
+    "rules_applied": {
+      "age_range": "21-60",
+      "min_credit_score": 650,
+      "min_monthly_income": 25000,
+      "max_dti_ratio": 0.5
+    }
+  }
+}
+
+=== EMI (500K, 10.5%%, 12mo) ===
+{
+  "monthly_emi": 44074.3,
+  "total_interest_payable": 28891.62,
+  "total_amount_payable": 528891.62,
+  "input_parameters": {
+    "principal": 500000.0,
+    "annual_interest_rate_pct": 10.5,
+    "tenure_months": 12
+  },
+  "formula_used": "EMI = P \u00d7 r \u00d7 (1+r)^n / ((1+r)^n \u2013 1) [Reducing Balance]"
+}
+
+=== RISK (Applicant 1) ===
+{
+  "applicant_id": 1,
+  "name": "Arjun Sharma",
+  "risk_tier": "Medium",
+  "composite_score": 58,
+  "max_possible_score": 100,
+  "score_breakdown": {
+    "credit_score": {
+      "value": 580,
+      "points": 5,
+      "max_points": 30,
+      "comment": "800+=30, 750-799=25, 700-749=20, 650-699=12, <650=5"
+    },
+    "debt_to_income_ratio": {
+      "value": 0.0,
+      "percentage": "0.0%",
+      "points": 25,
+      "max_points": 25,
+      "comment": "<10%=25, 10-20%=20, 20-35%=15, 35-50%=8, >50%=2"
+    },
+    "employment_stability": {
+      "years_at_current_job": 1.5,
+      "employment_type": "Business Owner",
+      "points": 8,
+      "max_points": 25,
+      "comment": "10+=25, 5-10=20, 3-5=15, 1-3=8, <1=3"
+    },
+    "loan_to_income_ratio": {
+      "value": 1.19,
+      "points": 20,
+      "max_points": 20,
+      "comment": "<2x=20, 2-4x=15, 4-6x=10, 6-8x=5, >8x=2"
+    }
+  },
+  "tier_thresholds": {
+    "Low": "71-100",
+    "Medium": "41-70",
+    "High": "0-40"
+  }
+}
